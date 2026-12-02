@@ -1,0 +1,34 @@
+PAPERS.LK — COLORFUL LIQUID GLASS UPDATE
+========================================
+
+මෙම ZIP එකේ ඇත්තේ:
+  assets/style.css
+
+මෙම CSS එක Student Website එකටත් Admin Login / Dashboard එකටත්
+එකම Orange, Gold, Purple සහ Teal accent colors ලබා දෙයි.
+Navigation tabs විශාල කරයි. Cards වලට liquid-glass blur, shine,
+hover සහ click transitions එකතු කරයි.
+
+වැදගත්:
+- මෙය Design/CSS වෙනසක් පමණි.
+- HTML, JavaScript, Supabase, Login, Upload සහ අනෙකුත් features වෙනස් නොකරයි.
+- මුල් complete stylesheet එක exact GitHub commit එකකින් @import කරයි.
+  ඒ නිසා එය load වීමට internet connection එක අවශ්‍ය වේ.
+
+GitHub වෙත upload කරන ආකාරය:
+1. https://github.com/construction10/papers විවෘත කරන්න.
+2. assets folder එකට යන්න.
+3. දැනට තිබෙන style.css ගොනුව විවෘත කරන්න.
+4. Edit (pencil) button එක ක්ලික් කරන්න.
+5. එහි ඇති සියලුම code ඉවත් කරන්න.
+6. මෙම ZIP එකේ assets/style.css ගොනුවේ ඇති සම්පූර්ණ code එක paste කරන්න.
+7. Commit changes කරන්න.
+8. GitHub Pages deploy වූ පසු website එක විවෘත කර Ctrl + Shift + R ඔබන්න.
+
+Student Website:
+https://construction10.github.io/papers/
+
+Admin Login:
+https://construction10.github.io/papers/admin.html
+
+වෙනත් HTML හෝ JavaScript files වෙනස් කිරීම අවශ්‍ය නැත.
