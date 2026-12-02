@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free Sri Lankan O/L and A/L past papers, model papers, notes and short notes in Sinhala, Tamil and English.">
+  <meta name="theme-color" content="#101b35">
+  <title>PAPERS.LK | Free Education Resources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">P</span> PAPERS<span class="brand-dot">.LK</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <nav id="mainNav"><a href="#home">Home</a><a href="#browse">Resources</a><a href="#latest">Latest Uploads</a><a href="#about">About</a><a class="admin-link" href="admin.html">Admin</a></nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow">FREE LEARNING RESOURCES FOR SRI LANKA</span>
+    <h1>Your next exam.<br><span>One step closer.</span></h1>
+    <p>Find past papers, model papers and study notes for your O/L and A/L journey. Free access, no student account needed.</p>
+    <div class="hero-search"><span>⌕</span><input id="searchInput" placeholder="Search subject, paper, year..." aria-label="Search resources"><button id="searchBtn">Search</button></div>
+    <div class="hero-points"><span>✓ 100% Free</span><span>✓ No Login Required</span><span>✓ Sinhala · தமிழ் · English</span></div>
+  </div>
+  <div class="hero-art"><div class="glass-orb orb-one"></div><div class="glass-orb orb-two"></div><div class="paper-stack"><div class="paper paper-back"></div><div class="paper paper-front"><span class="paper-tag">STUDY SMART</span><strong>Prepare.<br>Practice.<br>Progress.</strong><small>PAPERS.LK</small></div></div></div>
+</section>
+<section class="section" id="browse">
+  <div class="section-heading"><div><span class="eyebrow">START LEARNING</span><h2>Choose your examination</h2><p>Select your level to find the right resources.</p></div></div>
+  <div class="level-grid">
+    <button class="level-card ol-card" data-level="O/L"><span class="level-icon">O/L</span><span><b>Ordinary Level</b><small>Grades 10 – 11</small></span><span class="arrow">↗</span></button>
+    <button class="level-card al-card" data-level="A/L"><span class="level-icon">A/L</span><span><b>Advanced Level</b><small>Grades 12 – 13</small></span><span class="arrow">↗</span></button>
+  </div>
+  <div class="browse-panel journey-panel" id="browsePanel">
+    <div class="journey-top"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h2 id="browseTitle">Choose a learning section</h2><p id="browseSubtitle">Select a section to explore resources step by step.</p></div><button class="journey-back hidden" id="journeyBack">← Back</button></div>
+    <div class="journey-view active" id="categoryView"><div class="category-grid" id="categoryGrid"></div></div>
+    <div class="journey-view" id="gradeView"><div class="journey-breadcrumb" id="gradeBreadcrumb"></div><div class="choice-grid" id="gradeChoices"></div></div>
+    <div class="journey-view" id="subjectView"><div class="journey-breadcrumb" id="subjectBreadcrumb"></div><div class="choice-grid subject-choices" id="subjectChoices"></div></div>
+    <div class="journey-view" id="resourcesView"><div class="journey-breadcrumb" id="resourceBreadcrumb"></div><div class="medium-tabs" id="mediumTabs"><button class="active" data-medium="">All mediums</button><button data-medium="Sinhala">Sinhala</button><button data-medium="English">English</button><button data-medium="Tamil">Tamil</button></div><div class="results-meta"><span id="resultCount">Loading resources...</span><select id="sortFilter" aria-label="Sort resources"><option value="newest">Newest first</option><option value="popular">Most downloaded</option><option value="title">Title A–Z</option></select></div><div class="resource-grid" id="resourceGrid"><div class="empty-state">Loading resources…</div></div></div>
+  </div>
+</section>
+<section class="section soft-section" id="latest"><div class="section-heading"><div><span class="eyebrow">FRESHLY ADDED</span><h2>Latest resources</h2><p>New study materials added to the library.</p></div></div><div class="resource-grid" id="latestGrid"><div class="empty-state">Connect Supabase to show latest uploads.</div></div></section>
+<section class="cta-section" id="about"><div><span class="eyebrow">LEARN WITHOUT LIMITS</span><h2>Everything you need.<br><span>In one place.</span></h2><p>PAPERS.LK helps Sri Lankan students access learning materials with ease.</p></div><a class="primary-button" href="#browse">Explore resources ↗</a></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">P</span> PAPERS<span class="brand-dot">.LK</span></a><p>Free educational resources for every learner.</p><small>© <span id="year"></span> PAPERS.LK. All rights reserved.</small></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body></html>

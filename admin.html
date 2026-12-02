@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070b16">
+  <title>Admin Studio | PAPERS.LK</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PAPERS<span class="brand-dot">.LK</span></span></a>
+    <div class="admin-top-actions"><span class="admin-live"><i></i> ADMIN WORKSPACE</span><a href="index.html" class="admin-site-link">↗ Student site</a></div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="login-card admin-login" id="loginCard">
+      <div class="login-symbol">P</div><span class="eyebrow">PRIVATE ADMIN WORKSPACE</span>
+      <h1>Welcome back<span class="accent-dot">.</span></h1>
+      <p>Sign in to manage the PAPERS.LK learning library.</p>
+      <form id="loginForm">
+        <label>Email address<input type="email" id="email" required autocomplete="username" placeholder="admin@example.com"></label>
+        <label>Password<input type="password" id="password" required autocomplete="current-password" placeholder="Enter your password"></label>
+        <button class="primary-button full" type="submit">Sign in to dashboard <span>→</span></button>
+        <p class="form-message" id="loginMessage"></p>
+      </form>
+      <small>Admin access only · Student accounts are not required</small>
+    </section>
+
+    <section class="admin-app hidden" id="dashboard">
+      <aside class="admin-sidebar">
+        <div class="sidebar-caption">WORKSPACE</div>
+        <button class="side-link active" data-view="overview"><span class="side-icon">⌂</span><span>Overview</span><b>01</b></button>
+        <div class="sidebar-caption sidebar-gap">CONTENT MANAGEMENT</div>
+        <button class="side-link" data-view="upload"><span class="side-icon">＋</span><span>Upload resource</span><b>02</b></button>
+        <button class="side-link" data-view="library"><span class="side-icon">▤</span><span>Resource library</span><b>03</b></button>
+        <button class="side-link" data-view="structure"><span class="side-icon">◫</span><span>Subjects & categories</span><b>04</b></button>
+        <div class="sidebar-bottom"><div class="admin-profile"><div class="profile-avatar">A</div><div><strong>Administrator</strong><small>Site manager</small></div></div><button class="logout-link" id="logoutBtn">↪ Sign out</button></div>
+      </aside>
+
+      <div class="admin-main">
+        <div class="admin-mobile-head"><span>ADMIN WORKSPACE</span><button id="mobileLogout">Sign out ↗</button></div>
+        <section class="admin-view active" data-panel="overview">
+          <div class="page-heading"><div><span class="eyebrow">YOUR CONTROL CENTRE</span><h1>Good to see you<span class="accent-dot">.</span></h1><p>Here’s what’s happening across your learning library.</p></div><button class="primary-button" data-go="upload">＋ Add new resource</button></div>
+          <div class="welcome-banner"><div><span class="banner-kicker">PAPERS.LK · ADMIN STUDIO</span><h2>Build a better way<br>to <em>learn.</em></h2><p>Keep quality learning materials organised and accessible to every student.</p></div><div class="banner-art"><div class="banner-orbit orbit-a"></div><div class="banner-orbit orbit-b"></div><div class="banner-file">PDF<strong>✦</strong><small>LEARNING RESOURCE</small></div></div></div>
+          <div class="section-title-row"><div><h2>Library overview</h2><p>A quick snapshot of your published content.</p></div><span class="section-chip">LIVE SUMMARY</span></div>
+          <div class="stats-grid admin-stats"><article class="stat-card"><span class="stat-icon">▤</span><small>Published resources</small><strong id="statResources">—</strong><em>Available to students</em></article><article class="stat-card"><span class="stat-icon">⇩</span><small>Total downloads</small><strong id="statDownloads">—</strong><em>Student downloads</em></article><article class="stat-card"><span class="stat-icon">◈</span><small>Subjects covered</small><strong id="statSubjects">—</strong><em>Across O/L and A/L</em></article></div>
+          <div class="overview-bottom"><div class="panel-card"><div class="panel-card-head"><div><h3>Quick actions</h3><p>Jump straight into your workflow.</p></div></div><button class="quick-action" data-go="upload"><span>＋</span><div><b>Upload a new PDF</b><small>Add a paper, note or marking scheme</small></div><i>→</i></button><button class="quick-action" data-go="library"><span>▤</span><div><b>Manage resources</b><small>Edit, review or remove existing files</small></div><i>→</i></button></div><div class="panel-card note-card"><span class="note-icon">✦</span><h3>Keep it organised</h3><p>Use clear titles, correct grades, subjects and mediums so students can find the right resource easily.</p><div class="note-line"></div><small>STUDENT-FIRST CONTENT</small></div></div>
+        </section>
+
+        <section class="admin-view" data-panel="upload">
+          <div class="page-heading"><div><span class="eyebrow">CONTENT MANAGEMENT / 01</span><h1>Upload resource<span class="accent-dot">.</span></h1><p>Add a new learning resource to the public student library.</p></div><button class="ghost-button" data-go="library">View library →</button></div>
+          <form class="admin-form upload-form panel-card" id="resourceForm">
+            <div class="form-section-head"><span class="form-step">01</span><div><h2>Resource information</h2><p>Enter the details students will use to identify this file.</p></div></div>
+            <input type="hidden" id="resourceId">
+            <label>Resource title<input id="title" required maxlength="180" placeholder="e.g. 2025 O/L Mathematics Past Paper"></label>
+            <div class="form-two"><label>Education level<select id="level" required><option value="O/L">Ordinary Level (O/L)</option><option value="A/L">Advanced Level (A/L)</option></select></label><label>Grade<select id="grade" required><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="13">Grade 13</option></select></label></div>
+            <div class="form-two"><label>Resource category<select id="category" required><option>Past Papers</option><option>Model Papers</option><option>Notes</option><option>Short Notes</option><option>Marking Schemes</option><option>Term Tests</option><option>Syllabus</option></select></label><label>Subject<input id="subject" required maxlength="100" placeholder="e.g. Mathematics"></label></div>
+            <div class="form-two"><label>Language medium<select id="medium"><option>Sinhala</option><option>English</option><option>Tamil</option></select></label><label>Year<input id="resourceYear" type="number" min="1900" max="2100" placeholder="2025"></label></div>
+            <label>Description<textarea id="description" rows="3" maxlength="1000" placeholder="A short description of this resource..."></textarea></label>
+            <div class="form-section-head file-head"><span class="form-step">02</span><div><h2>Attach PDF file</h2><p>PDF format only · Maximum file size 25 MB.</p></div></div>
+            <label class="file-drop" for="pdfFile"><span class="upload-cloud">⇧</span><b>Choose a PDF file</b><small>Click to browse files on your computer</small><input id="pdfFile" type="file" accept="application/pdf" required></label>
+            <label class="publish-toggle"><input type="checkbox" id="published" checked><span><b>Publish immediately</b><small>Make this resource visible to students after saving.</small></span></label>
+            <div class="form-actions"><button class="primary-button" type="submit" id="saveResource">Upload resource <span>→</span></button><button class="ghost-button hidden" type="button" id="cancelEdit">Cancel editing</button><p class="form-message" id="adminMessage"></p></div>
+          </form>
+        </section>
+
+        <section class="admin-view" data-panel="library">
+          <div class="page-heading"><div><span class="eyebrow">CONTENT MANAGEMENT / 02</span><h1>Resource library<span class="accent-dot">.</span></h1><p>Review and manage the PDFs currently stored on your website.</p></div><button class="primary-button" data-go="upload">＋ Add resource</button></div>
+          <div class="panel-card library-panel"><div class="library-toolbar"><div><h2>All resources</h2><p>Search by title or subject. Use the actions to edit or delete.</p></div><input id="adminSearch" placeholder="⌕  Search library..."></div><div id="adminResourceList" class="admin-resource-list">Loading resources…</div></div>
+        </section>
+
+        <section class="admin-view" data-panel="structure">
+          <div class="page-heading"><div><span class="eyebrow">CONTENT ORGANISATION / 03</span><h1>Subjects & categories<span class="accent-dot">.</span></h1><p>See how your learning library is organised.</p></div></div>
+          <div class="structure-grid"><div class="panel-card"><span class="structure-icon">◈</span><h2>Education levels</h2><div class="structure-row"><b>Ordinary Level</b><span>O/L · Grades 10–11</span></div><div class="structure-row"><b>Advanced Level</b><span>A/L · Grades 12–13</span></div></div><div class="panel-card"><span class="structure-icon">▤</span><h2>Resource categories</h2><div class="category-pills"><span>Past Papers</span><span>Model Papers</span><span>Notes</span><span>Short Notes</span><span>Marking Schemes</span><span>Term Tests</span><span>Syllabus</span></div></div><div class="panel-card structure-wide"><span class="structure-icon">◎</span><h2>Language mediums</h2><div class="medium-list"><span>Sinhala</span><span>English</span><span>Tamil</span></div><p class="structure-hint">For now, select the subject and category when uploading each resource. Dedicated subject and category creation controls can be connected in a later database update.</p></div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="assets/admin.js"></script>
+</body></html>
